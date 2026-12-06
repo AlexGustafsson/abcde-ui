@@ -43,6 +43,7 @@
     {{ if eq false .IsRipping }}
     <form method="post" action="/api/v1/rip">
       <input type="text" required name="fallback" placeholder="Fallback name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      <input type="text" name="tracks" placeholder="Track ranges" />
       <input type="submit" value="Rip" />
     </form>
     <p id="status"></p>

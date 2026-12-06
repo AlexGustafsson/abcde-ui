@@ -46,8 +46,9 @@ func NewServer(runner *abcde.Runner) *Server {
 		}
 
 		fallback := r.FormValue("fallback")
+		tracks := r.FormValue("tracks")
 
-		err := runner.Start(fallback)
+		err := runner.Start(fallback, tracks)
 
 		query := make(url.Values)
 		switch err {

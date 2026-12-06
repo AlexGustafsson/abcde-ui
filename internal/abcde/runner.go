@@ -38,7 +38,7 @@ type Runner struct {
 	err    error
 }
 
-func (r *Runner) Start(fallback string) error {
+func (r *Runner) Start(fallback string, tracks string) error {
 	r.mutex.Lock()
 	defer r.mutex.Unlock()
 
@@ -56,7 +56,7 @@ func (r *Runner) Start(fallback string) error {
 
 	r.output.Reset()
 
-	cmd := Command(r.Device)
+	cmd := Command(r.Device, tracks)
 	cmd.Dir = r.Dir
 	cmd.Stdout = &r.output
 	cmd.Stderr = &r.output
